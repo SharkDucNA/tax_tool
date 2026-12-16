@@ -167,22 +167,40 @@ class CaptchaOCR:
         return text, mean_confidence
 
 
-def ask_captcha(page, mst, shots: Path, ocr=None, manual=False):
+MAX_OCR_ATTEMPTS = 2  # số lần tự OCR tối đa trước khi chuyển sang nhập tay
+
+
+def ocr_captcha(page, mst, shots: Path, ocr, attempt):
+    """Chụp ảnh captcha hiện tại và OCR. Trả về chuỗi đoán được, hoặc None nếu thất bại."""
+    captcha_path = shots / "_captcha_current.png"
+    try:
+        page.locator("img.captchaImg").screenshot(path=str(captcha_path))
+        guess, confidence = ocr.recognize(captcha_path)
+    except Exception as exc:
+        print(f"   OCR lần {attempt}/{MAX_OCR_ATTEMPTS} lỗi: {exc}")
+        return None
+    if not guess:
+        print(f"   OCR lần {attempt}/{MAX_OCR_ATTEMPTS} không đọc được ký tự nào.")
+        return None
+    print(f"[{mst}] OCR lần {attempt}/{MAX_OCR_ATTEMPTS} dự đoán: {guess} (độ tin cậy TB {confidence:.0%})")
+    return guess
+
+
+def manual_captcha(page, mst, shots: Path):
     page.bring_to_front()
     captcha_path = shots / "_captcha_current.png"
     try:
         page.locator("img.captchaImg").screenshot(path=str(captcha_path))
     except Exception:
         pass
-    if ocr is not None and not manual and captcha_path.exists():
-        try:
-            guess, confidence = ocr.recognize(captcha_path)
-            if guess:
-                print(f"[{mst}] OCR dự đoán: {guess} (độ tin cậy TB {confidence:.0%})")
-                return guess
-        except Exception as exc:
-            print(f"   OCR không đọc được captcha ({exc}); chuyển sang nhập tay.")
     return input(f"[{mst}] Nhập mã xác nhận (nhìn trên trình duyệt; Enter trống = bỏ qua MST này): ").strip()
+
+
+def refresh_captcha(page, page_no):
+    """Lấy captcha mới (chỉ tải lại trang khi đang ở trang 1)."""
+    if page_no == 1:
+        page.goto(URL, wait_until="domcontentloaded")
+        page.wait_for_selector("#tin")
 
 
 def submit(page, mst, captcha, page_no):
@@ -197,27 +215,51 @@ def submit(page, mst, captcha, page_no):
 
 
 def fetch_page(page, mst, page_no, shots: Path, reuse_captcha=None, ocr=None, manual=False):
-    """Trả về (rows, html, status). status: ok | none | skip"""
+    """Trả về (rows, html, status). status: ok | none | skip
+
+    Luồng captcha: OCR lần 1 -> (sai) OCR lần 2 với captcha mới -> (sai) nhập thủ công.
+    """
     captcha = reuse_captcha
+    from_ocr = False
+    ocr_attempts = 0
     while True:
         if captcha is None:
-            captcha = ask_captcha(page, mst, shots, ocr=ocr, manual=manual)
-            if not captcha:
-                return [], "", "skip"
+            from_ocr = False
+            if ocr is not None and not manual and ocr_attempts < MAX_OCR_ATTEMPTS:
+                ocr_attempts += 1
+                captcha = ocr_captcha(page, mst, shots, ocr, ocr_attempts)
+                if captcha:
+                    from_ocr = True
+                elif ocr_attempts < MAX_OCR_ATTEMPTS:
+                    refresh_captcha(page, page_no)
+                    continue
+            if captcha is None:
+                if ocr is not None and not manual:
+                    print(f"   OCR thất bại {MAX_OCR_ATTEMPTS} lần -> chuyển sang nhập tay.")
+                captcha = manual_captcha(page, mst, shots)
+                if not captcha:
+                    return [], "", "skip"
         submit(page, mst, captcha, page_no)
         html = page.content()
         rows = parse_results(html)
         if rows:
             return rows, html, "ok"
         print(f"   Không thấy bảng kết quả. Web hiển thị: {visible_hint(html)!r}")
+        # OCR sai -> tự thử OCR lần kế tiếp (chưa hỏi người dùng)
+        if from_ocr and ocr_attempts < MAX_OCR_ATTEMPTS:
+            print(f"   OCR lần {ocr_attempts} có vẻ sai, thử OCR lần {ocr_attempts + 1} với captcha mới...")
+            captcha = None
+            refresh_captcha(page, page_no)
+            continue
         ch = input("   [r] nhập lại captcha | [n] xác nhận MST này không có QĐ | [s] bỏ qua : ").strip().lower()
         if ch == "n":
             return [], html, "none"
         if ch == "s":
             return [], html, "skip"
+        # nhập lại: các lần sau là thủ công (đã dùng hết lượt OCR)
+        ocr_attempts = MAX_OCR_ATTEMPTS
         captcha = None
-        if page_no == 1:
-            page.goto(URL, wait_until="domcontentloaded")  # lấy captcha mới
+        refresh_captcha(page, page_no)
 
 
 def lookup(page, mst, shots: Path, ocr=None, manual=False):
