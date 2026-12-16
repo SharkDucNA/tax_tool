@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Distribution and packaging
+build/
+dist/
+*.egg-info/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Playwright and browser artifacts
+test-results/
+playwright-report/
+
+# Application output
+screenshots/
+progress.json
+ket_qua_cuong_che.xlsx
+
+# Excel temporary files
+~$*.xlsx
+~$*.xls
+*.tmp
