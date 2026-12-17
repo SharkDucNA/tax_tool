@@ -20,9 +20,9 @@ Công cụ đọc danh sách mã số thuế (MST) từ workbook Excel, tra cứ
 
 1. Đọc cột `Mã số thuế` trong sheet được chọn; bỏ giá trị rỗng và MST trùng.
 2. Đọc `progress.json` và chỉ xếp các MST chưa có checkpoint vào danh sách tra cứu.
-3. Nạp model OCR nếu không bật `--manual-captcha`, mở một phiên Chromium có giao diện và một tab.
-4. Với từng MST, mở trang tra cứu, nhận dạng CAPTCHA bằng OCR hoặc yêu cầu nhập tay, gửi biểu mẫu và phân tích bảng kết quả. Nếu có nhiều trang, chương trình lấy tiếp các trang đó.
-5. Chụp ảnh tham chiếu, ghi kết quả của MST vào `progress.json` và tạo/cập nhật workbook đầu ra.
+3. Nạp model OCR nếu không bật `--manual-captcha`, mở một phiên Chromium có giao diện. Số worker xử lý đồng thời cấu hình bằng `--workers`; mỗi worker dùng phiên trình duyệt riêng.
+4. Với từng MST, mở trang tra cứu trong tab riêng, nhận dạng CAPTCHA bằng OCR hoặc yêu cầu nhập tay, gửi biểu mẫu và phân tích bảng kết quả. Nếu có nhiều trang, chương trình lấy tiếp các trang đó.
+5. Chụp ảnh tham chiếu, ghi kết quả của MST vào `progress.json` và tạo/cập nhật workbook đầu ra. Việc ghi file được điều phối tuần tự để tránh worker ghi đè checkpoint của nhau.
 6. Khi dừng bằng Ctrl+C, chương trình vẫn ghi workbook từ các checkpoint đã có. Chạy lại cùng lệnh để tiếp tục các MST chưa hoàn thành.
 
 ## 4. Cài đặt và chạy
@@ -34,6 +34,14 @@ pip install -r requirements.txt
 playwright install chromium
 python gdt_cuongche.py --input sample_import.xlsx --output ket_qua_cuong_che.xlsx
 ```
+
+Đặt số MST chạy đồng thời bằng `--workers` (mặc định `1`):
+
+```powershell
+python gdt_cuongche.py --input sample_import.xlsx --output ket_qua_cuong_che.xlsx --workers 3
+```
+
+Mỗi worker sử dụng một phiên Chromium riêng. Prompt nhập CAPTCHA thủ công được khóa và hỏi lần lượt để tránh nhập nhầm MST. Hãy bắt đầu với số nhỏ; số worker cao làm tăng tải mạng, CPU và số cửa sổ/tab trình duyệt. Không chạy nhiều tiến trình độc lập cùng dùng một file `progress.json` hoặc workbook đầu ra.
 
 Tuỳ chọn thường dùng:
 
@@ -61,7 +69,7 @@ Các đường dẫn mặc định là tương đối với thư mục hiện h�
 
 ## 6. Hiệu suất và mô hình worker
 
-Cấu hình hiện tại xử lý MST **tuần tự** trong một tiến trình Python, sử dụng một Chromium browser context và một tab. Mỗi lệnh chạy chương trình thường tạo một tiến trình Python; không có cơ chế tự tạo một worker riêng cho từng MST. Các hàm OCR và đọc HTML chạy trong tiến trình đó. Chromium có thể tạo các tiến trình con nội bộ, nhưng điều đó không biến mỗi MST thành một worker độc lập.
+Cấu hình mặc định xử lý MST tuần tự trong một tiến trình Python. Có thể bật xử lý đồng thời bằng `--workers N`; mỗi worker là một luồng trong tiến trình Python và tự tạo/điều khiển một phiên Playwright cùng Chromium riêng trong chính luồng đó. Cách cô lập này là bắt buộc với Playwright Sync API. Kết quả checkpoint và Excel được ghi lần lượt sau khi từng MST hoàn tất.
 
 Các bước tiết kiệm thời gian an toàn trong cấu hình hiện tại:
 
@@ -69,7 +77,8 @@ Các bước tiết kiệm thời gian an toàn trong cấu hình hiện tại:
 - Dùng `--limit` để kiểm tra quy trình trên một nhóm nhỏ trước khi chạy toàn bộ.
 - Giữ nguyên một lượt chạy ổn định; CAPTCHA và thời gian phản hồi của website thường chiếm phần đáng kể của tổng thời gian.
 - Nếu OCR không nạp được, cài các phụ thuộc từ `requirements.txt`; việc nhập CAPTCHA thủ công làm tăng thời gian thao tác.
-- Chỉ tăng tốc song song sau khi đã thiết kế lưu checkpoint/ảnh đầu ra riêng cho mỗi worker và kiểm tra giới hạn, điều khoản sử dụng cũng như độ ổn định của website. Chạy nhiều bản sao hiện tại cùng lúc có thể ghi đè `progress.json`/Excel, trùng tra cứu và tạo tải không cần thiết.
+- Tăng `--workers` từ từ; CAPTCHA, thời gian phản hồi website và tài nguyên máy có thể giới hạn mức tăng tốc.
+- Không chạy nhiều bản sao tiến trình cùng lúc với chung `progress.json`/Excel; mỗi bản sao có thể tra trùng và ghi đè trạng thái của bản còn lại.
 
 ## 7. CAPTCHA và trạng thái tra cứu
 

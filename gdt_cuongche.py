@@ -13,9 +13,11 @@ Cách hoạt động (mô phỏng thao tác thủ công trên trình duyệt):
 Captcha do người dùng nhập tay (website bắt buộc mã xác nhận cho mỗi lượt tra cứu).
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import re
 import sys
+import threading
 from datetime import datetime
 from pathlib import Path
 
@@ -172,7 +174,7 @@ MAX_OCR_ATTEMPTS = 2  # số lần tự OCR tối đa trước khi chuyển sang
 
 def ocr_captcha(page, mst, shots: Path, ocr, attempt):
     """Chụp ảnh captcha hiện tại và OCR. Trả về chuỗi đoán được, hoặc None nếu thất bại."""
-    captcha_path = shots / "_captcha_current.png"
+    captcha_path = shots / f"_captcha_{mst}.png"
     try:
         page.locator("img.captchaImg").screenshot(path=str(captcha_path))
         guess, confidence = ocr.recognize(captcha_path)
@@ -186,14 +188,18 @@ def ocr_captcha(page, mst, shots: Path, ocr, attempt):
     return guess
 
 
-def manual_captcha(page, mst, shots: Path):
+def manual_captcha(page, mst, shots: Path, prompt_lock=None):
     page.bring_to_front()
-    captcha_path = shots / "_captcha_current.png"
+    captcha_path = shots / f"_captcha_{mst}.png"
     try:
         page.locator("img.captchaImg").screenshot(path=str(captcha_path))
     except Exception:
         pass
-    return input(f"[{mst}] Nhập mã xác nhận (nhìn trên trình duyệt; Enter trống = bỏ qua MST này): ").strip()
+    prompt = f"[{mst}] Nhập mã xác nhận (nhìn trên trình duyệt; Enter trống = bỏ qua MST này): "
+    if prompt_lock is None:
+        return input(prompt).strip()
+    with prompt_lock:
+        return input(prompt).strip()
 
 
 def refresh_captcha(page, page_no):
@@ -214,7 +220,7 @@ def submit(page, mst, captcha, page_no):
     page.wait_for_load_state("networkidle")
 
 
-def fetch_page(page, mst, page_no, shots: Path, reuse_captcha=None, ocr=None, manual=False):
+def fetch_page(page, mst, page_no, shots: Path, reuse_captcha=None, ocr=None, manual=False, prompt_lock=None):
     """Trả về (rows, html, status). status: ok | none | skip
 
     Luồng captcha: OCR lần 1 -> (sai) OCR lần 2 với captcha mới -> (sai) nhập thủ công.
@@ -236,7 +242,7 @@ def fetch_page(page, mst, page_no, shots: Path, reuse_captcha=None, ocr=None, ma
             if captcha is None:
                 if ocr is not None and not manual:
                     print(f"   OCR thất bại {MAX_OCR_ATTEMPTS} lần -> chuyển sang nhập tay.")
-                captcha = manual_captcha(page, mst, shots)
+                captcha = manual_captcha(page, mst, shots, prompt_lock)
                 if not captcha:
                     return [], "", "skip"
         submit(page, mst, captcha, page_no)
@@ -251,7 +257,12 @@ def fetch_page(page, mst, page_no, shots: Path, reuse_captcha=None, ocr=None, ma
             captcha = None
             refresh_captcha(page, page_no)
             continue
-        ch = input("   [r] nhập lại captcha | [n] xác nhận MST này không có QĐ | [s] bỏ qua : ").strip().lower()
+        prompt = "   [r] nhập lại captcha | [n] xác nhận MST này không có QĐ | [s] bỏ qua : "
+        if prompt_lock is None:
+            ch = input(prompt).strip().lower()
+        else:
+            with prompt_lock:
+                ch = input(prompt).strip().lower()
         if ch == "n":
             return [], html, "none"
         if ch == "s":
@@ -262,10 +273,10 @@ def fetch_page(page, mst, page_no, shots: Path, reuse_captcha=None, ocr=None, ma
         refresh_captcha(page, page_no)
 
 
-def lookup(page, mst, shots: Path, ocr=None, manual=False):
+def lookup(page, mst, shots: Path, ocr=None, manual=False, prompt_lock=None):
     page.goto(URL, wait_until="domcontentloaded")
     page.wait_for_selector("#tin")
-    rows, html, status = fetch_page(page, mst, 1, shots, ocr=ocr, manual=manual)
+    rows, html, status = fetch_page(page, mst, 1, shots, ocr=ocr, manual=manual, prompt_lock=prompt_lock)
     if status == "skip":
         return None
     shot = None
@@ -274,7 +285,7 @@ def lookup(page, mst, shots: Path, ocr=None, manual=False):
         page.screenshot(path=shot, full_page=True)
         total = parse_total_pages(html)
         for n in range(2, total + 1):
-            more, html_n, st = fetch_page(page, mst, n, shots, reuse_captcha=page.input_value("input[name=captcha]") or None, ocr=ocr, manual=manual)
+            more, html_n, st = fetch_page(page, mst, n, shots, reuse_captcha=page.input_value("input[name=captcha]") or None, ocr=ocr, manual=manual, prompt_lock=prompt_lock)
             if st != "ok":
                 print(f"   ! Không lấy được trang {n}")
                 break
@@ -294,8 +305,11 @@ def main():
     ap.add_argument("--shots", default="screenshots")
     ap.add_argument("--progress", default="progress.json")
     ap.add_argument("--limit", type=int, default=0, help="Chỉ tra N MST đầu (để thử)")
+    ap.add_argument("--workers", type=int, default=1, help="Số MST tra cứu đồng thời (mặc định: 1)")
     ap.add_argument("--manual-captcha", action="store_true", help="Luôn yêu cầu người dùng nhập captcha, không dùng OCR")
     args = ap.parse_args()
+    if args.workers < 1:
+        ap.error("--workers phải lớn hơn hoặc bằng 1")
 
     src, dst = Path(args.input), Path(args.output)
     shots = Path(args.shots); shots.mkdir(exist_ok=True)
@@ -308,7 +322,6 @@ def main():
         todo = todo[: args.limit]
     print(f"Tổng {len(msts)} MST, đã xong {len(msts) - len([m for m in msts if m not in progress])}, sẽ tra {len(todo)}.")
 
-    from playwright.sync_api import sync_playwright
     ocr = None
     if not args.manual_captcha:
         try:
@@ -316,30 +329,47 @@ def main():
             print("Đã nạp model OCR captcha.")
         except Exception as exc:
             print(f"Không nạp được model OCR ({exc}); sẽ dùng nhập tay. Cài dependencies trong requirements.txt.")
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
-        ctx = browser.new_context(viewport={"width": 1366, "height": 900}, locale="vi-VN")
-        page = ctx.new_page()
+    progress_lock = threading.Lock()
+    prompt_lock = threading.Lock()
+
+    def process_one(item):
+        # Playwright Sync API/greenlet phải được tạo và dùng trong cùng một luồng.
+        from playwright.sync_api import sync_playwright
+
+        index, mst = item
         try:
-            for i, mst in enumerate(todo, 1):
-                print(f"\n({i}/{len(todo)}) MST {mst}")
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=False)
                 try:
-                    res = lookup(page, mst, shots, ocr=ocr, manual=args.manual_captcha)
-                except Exception as e:  # lỗi mạng / timeout -> bỏ qua, chạy lại sau
-                    print(f"   Lỗi: {e}")
-                    continue
+                    ctx = browser.new_context(viewport={"width": 1366, "height": 900}, locale="vi-VN")
+                    page = ctx.new_page()
+                    print(f"\n({index}/{len(todo)}) MST {mst}")
+                    result = lookup(page, mst, shots, ocr=ocr, manual=args.manual_captcha, prompt_lock=prompt_lock)
+                    return mst, result
+                finally:
+                    browser.close()
+        except Exception as exc:  # lỗi mạng/timeout: chạy lại ở lần sau
+            print(f"[{mst}] Lỗi: {exc}")
+            return mst, None
+
+    try:
+        indexed = list(enumerate(todo, 1))
+        with ThreadPoolExecutor(max_workers=args.workers) as executor:
+            futures = [executor.submit(process_one, item) for item in indexed]
+            for future in as_completed(futures):
+                mst, res = future.result()
                 if res is None:
-                    print("   Bỏ qua.")
+                    print(f"[{mst}] Bỏ qua hoặc lỗi; sẽ được thử lại ở lần chạy sau.")
                     continue
-                progress[mst] = res
-                prog_path.write_text(json.dumps(progress, ensure_ascii=False, indent=1), encoding="utf-8")
-                write_excel(src, args.sheet, dst, msts, progress)
-                print(f"   -> {len(res['rows'])} quyết định" if res["rows"] else f"   -> {NO_DATA_TEXT}")
-        except KeyboardInterrupt:
-            print("\nĐã dừng. Chạy lại lệnh cũ để tiếp tục từ MST chưa xong.")
-        finally:
-            write_excel(src, args.sheet, dst, msts, progress)
-            browser.close()
+                with progress_lock:
+                    progress[mst] = res
+                    prog_path.write_text(json.dumps(progress, ensure_ascii=False, indent=1), encoding="utf-8")
+                    write_excel(src, args.sheet, dst, msts, progress)
+                print(f"[{mst}] -> {len(res['rows'])} quyết định" if res["rows"] else f"[{mst}] -> {NO_DATA_TEXT}")
+    except KeyboardInterrupt:
+        print("\nĐã dừng. Chạy lại lệnh cũ để tiếp tục từ MST chưa xong.")
+    finally:
+        write_excel(src, args.sheet, dst, msts, progress)
     print(f"\nĐã ghi: {dst}")
 
 
