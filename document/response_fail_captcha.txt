@@ -1,0 +1,653 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"  lang="vi" xml:lang="vi">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>C&#7909;c Thu&#7871; - B&#7897; T&#224;i Ch&#237;nh - Cưỡng chế nợ thuế</title>
+
+<!--[if IE 6]></base><![endif]-->
+
+<!--[if IE 6]>
+<script type="text/javascript">document.getElementsByTagName("html")[0].className+=" lotusui_ie lotusui_ie6";</script>
+<![endif]--> 
+<!--[if IE 7]>
+<script type="text/javascript">document.getElementsByTagName("html")[0].className+=" lotusui_ie lotusui_ie7";</script>
+<![endif]--> 
+<!--[if IE 8]>
+<script type="text/javascript">document.getElementsByTagName("html")[0].className+=" lotusui_ie8";</script>
+<![endif]-->
+
+ 
+
+<link href="/wps/themes/html/GDT/images/favicon.ico" rel="shortcut icon" />
+<link rel="bookmark" title='Cưỡng chế nợ thuế' href='/wps/poc/!ut/p/digest!oTZjzq0dPGjvcMJZlJPShQ/nm/oid:Z6_JA9EHB42LGDT30QNBT8G4S1160' hreflang="vi"/>
+ 
+<link rel="stylesheet" href="/wps/themes/html/GDT/css/base/styles.jsp" type="text/css" />
+<link rel="stylesheet" href="/wps/themes/html/GDT/css/defaultTheme/styles.jsp" type="text/css" />
+<link title="initial" href="/wps/themes/html/GDT/css/defaultTheme/framework/layoutTheme.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript" src="/wps/themes/html/GDT/js/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" src="/wps/themes/html/GDT/js/jquery.tools.js"></script>
+<script type="text/javascript" src="/wps/themes/html/GDT/js/jquery.vticker.1.4.js"></script>
+<script type="text/javascript" src="/wps/themes/html/GDT/js/jcarousellite_1.0.1.min.js"></script>
+<script type="text/javascript" src="/wps/themes/html/GDT/js/jquery.lightbox-0.5.min.js"></script>
+<script type="text/javascript" src="/wps/themes/html/GDT/js/commonlib.js"></script>
+
+<!-- Begin EMC Tracking Code -->
+        <script type="text/javascript">
+            var _govaq = window._govaq || [];
+        _govaq.push(['trackPageView']);
+        _govaq.push(['enableLinkTracking']);
+        (function () {
+            _govaq.push(['setTrackerUrl', 'https://f-emc.ngsp.gov.vn/tracking']);
+            _govaq.push(['setSiteId', '6914']);
+            var d = document,
+                g = d.createElement('script'),
+                s = d.getElementsByTagName('script')[0];
+            g.type = 'text/javascript';
+            g.async = true;
+            g.defer = true;
+            g.src = 'https://f-emc.ngsp.gov.vn/embed/gov-tracking.min.js';
+            s.parentNode.insertBefore(g, s);
+        })();
+        </script>
+    <!-- End EMC Tracking Code -->
+</head>
+ 
+<body class="lotusuiBody tundra "  >
+	<div id="wrap">
+		<div class="lotusFrame">
+			<div id="bgTopLeft">&nbsp;</div><div id="bgTop"><div id="bgTop1">&nbsp;</div><div id="bgTop2">&nbsp;</div></div><div id="bgTopRight">&nbsp;</div>
+			<div id="bodyContent">
+				<div class="lotusui lotusBanner"> 
+					<div class="headerright">						
+						<ul class="ibmPortalList lotusInlinelist lotusUtility">
+							
+										<li class="lotusLast">
+											<a href='/wps/myportal/cms' style="text-decoration: none">&nbsp;</a>
+										</li>
+									
+						</ul>
+						
+					</div>
+					<div class="colfix"></div>
+				</div>
+				<div id="ibmPortalStatusBarContainer"></div>
+				<a id="lotusMainContent" name="lotusMainContent"></a>
+				<div id="navigation">									
+					
+<div id="topMenu">
+	<div id="menu">
+	<ul class="lotusTabs">
+						
+					<li class="">
+						<a href="/wps/portal/?uri=nm:oid:Z6_CGAH47L000T950I4B4R9CD0GC3">
+							<span>Trang chủ</span>
+						</a>
+				
+					</li>
+										
+					<li class="">
+						<a href="/wps/portal/?uri=nm:oid:Z6_CQKCVKV00GR420IMQS4PK400G5">
+							<span>Giới thiệu</span>
+						</a>
+				
+					</li>
+										
+					<li class="">
+						<a href="/wps/portal/?uri=nm:oid:Z6_CQKCVKV008PE10IMQ7667128I5">
+							<span>Tin tức</span>
+						</a>
+				
+					</li>
+										
+					<li class="">
+						<a href="/wps/portal/?uri=nm:oid:Z6_049IL8VSOR0PF0I1OQQRMV3KU3">
+							<span>Hệ thống văn bản</span>
+						</a>
+				
+					</li>
+										
+					<li class="">
+						<a href="/wps/portal/?uri=nm:oid:Z6_CQKCVKV008PE10IMQ7667128Q1">
+							<span>Thủ tục hành chính</span>
+						</a>
+				
+					</li>
+										
+					<li class="">
+						<a href="/wps/portal/?uri=nm:oid:Z6_CQKCVKV008PE10IMQ766712864">
+							<span>Hỏi đáp về Thuế</span>
+						</a>
+				
+					</li>
+										
+					<li class="">
+						<a href="/wps/portal/?uri=nm:oid:Z6_049IL8VSO3A420IU6F2U8B2AL2">
+							<span>Dịch vụ công</span>
+						</a>
+				
+					</li>
+				
+					</li>
+				
+					</li>
+				
+					</li>
+				
+					</li>
+				
+					</li>
+				
+					</li>
+				
+					</li>
+				
+					</li>
+				
+					</li>
+				
+					</li>
+				
+					</li>
+										
+					<li class="">
+						<a href="/wps/portal/?uri=nm:oid:Z6_JA9EHB42L0DN806PVCN0741000">
+							<span>Cẩm nang hỏi đáp</span>
+						</a>
+				
+					</li>
+				
+      	</ul>
+	</div>
+	<div id="language">
+		<a href="/wps/myportal/english"></a>
+	</div>	
+</div>
+      <!-- start under nav bar --> 
+					<script language="javascript">
+						var selectIndex = "0";						
+					</script>					
+					<script type="text/javascript" src="/wps/themes/html/GDT/js/menubar.js"></script>
+					</script>					
+					<div id="topSubMenu">
+						<div id="subMenu" style="display:none;">						
+							<div></div><div><a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_CQKCVKV00GH970IMU5PU2A08A7'>Lịch sử phát triển</a>&nbsp;&nbsp;  |  &nbsp;&nbsp;<a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_CQKCVKV00GH970IMU5PU2A08Q1'>Tổ chức ngành Thuế</a>&nbsp;&nbsp;  |  &nbsp;&nbsp;<a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_CQKCVKV00GH970IMU5PU2A0864'>Địa chỉ cơ quan Thuế</a></div><div><a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_CQKCVKV008FRE0IM9AV84E10L2'>Tin bài về Thuế</a>&nbsp;&nbsp;  |  &nbsp;&nbsp;<a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_CQKCVKV008FRE0IM9AV84E10L7'>Thông tin kinh tế</a>&nbsp;&nbsp;  |  &nbsp;&nbsp;<a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_CQKCVKV008FRE0IM9AV84E10D1'>Thông báo</a></div><div></div><div><a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_JA9EHB42LOV9E0Q1C0CL041KA2'>CSDL quốc gia về TTHC</a>&nbsp;&nbsp;  |  &nbsp;&nbsp;<a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_049IL8VSOJ8800IHMB7OA42E87'>Bộ TTHC thuế</a>&nbsp;&nbsp;  |  &nbsp;&nbsp;<a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_JA9EHB42L8F630AFCKHEM63GK4'>TTHC qua Bưu chính</a>&nbsp;&nbsp;  |  &nbsp;&nbsp;<a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_QOHUBB1A0O1520A1523G6N1GS4'>Tiếp nhận phản ánh, kiến nghị</a></div><div></div><div></div><div><a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_JA9EHB42L0DN806PVCN0741002'>Chính sách thuế </a>&nbsp;&nbsp;  |  &nbsp;&nbsp;<a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_JA9EHB42L0DN806PVCN0741084'>Nhóm NNT </a>&nbsp;&nbsp;  |  &nbsp;&nbsp;<a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_JA9EHB42L0DN806PVCN0741040'>Quản lý thuế </a>&nbsp;&nbsp;  |  &nbsp;&nbsp;<a style='color:black;'  href='/wps/portal/?uri=nm:oid:Z6_JA9EHB42L0DN806PVCN07410K7'>Ứng dụng hỗ trợ người nộp thuế </a></div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+							<span id="curDate" style="display:none;">
+								<script language="javascript">
+									var now = new Date();									
+									var curr_date = now.getDate();
+									var curr_month = now.getMonth()+1;
+									var curr_year = now.getFullYear();
+									var curr_hours = now.getHours();
+									var curr_minutes = now.getMinutes();
+									
+									if(curr_hours<10){
+										curr_hours = "0" + curr_hours;										
+									}
+									if(curr_minutes<10){
+										curr_minutes  = "0" + curr_minutes;
+									}
+									var DayOfWeek;
+									function fncDayOfWeek(){
+										var stDate;									
+										var assoc= new Array(7);
+										assoc[0]="Ch&#7911; Nh&#7853;t";
+										assoc[1]="Th&#7913; Hai";
+										assoc[2]="Th&#7913; Ba";
+										assoc[3]="Th&#7913; T&#432;";
+										assoc[4]="Th&#7913; N&#259;m";
+										assoc[5]="Th&#7913; S&#225;u";
+										assoc[6]="Th&#7913; B&#7843;y";									
+										stDate=now.getDay();
+										return(assoc[stDate]);
+									}
+									document.write(fncDayOfWeek()+", ");
+									document.write(curr_date + "/" + curr_month + "/" +curr_year);
+									document.write(" | "+curr_hours+":"+curr_minutes);
+								</script>
+								<marquee style="float:right;font-weight:bold;color:#C4141B;" width="530" height="26" direction="left" scrollamount="2" scrolldelay="0" onmouseout="this.start()" onmouseover="this.stop()">
+									NG&#192;NH THU&#7870; COI TR&#7884;NG, X&#194;Y D&#7920;NG V&#192; G&#204;N GI&#7918; C&#193;C GI&#193; TR&#7882; &#8220;MINH B&#7840;CH &#8211; CHUY&#202;N NGHI&#7878;P &#8211; LI&#202;M CH&#205;NH &#8211; &#272;&#7892;I M&#7898;I"
+								</marquee>
+							</span>							
+						</div>                    
+						<div style="float:right;"> 
+							<div id="search">
+								
+										<form action="/wps/portal/home/search" method="post" name="form_search" id="form_search">										
+											<input id="tieuDe"  type="text" name="tieuDe" class="formSearch" style="border:0" onKeyPress="return submitSearchEnter(this,event)"/>
+											<input id="cmd"  type="hidden" name="cmd" class="formSearch" value="search"/>
+											
+											<a href="#" onClick="submitformSearch()"></a>
+										</form>
+									
+							
+								<script language="javascript">
+									function submitformSearch(){																	
+										document.form_search.submit();								
+									}
+									function submitSearchEnter(e){
+										$('input#tieuDe').keypress(function(e) {
+										  if (e.keyCode == '13') {
+											 e.preventDefault();
+											 submitformSearch();
+										   }
+										});
+									}									
+								</script>
+							</div>							
+						</div>                   
+					</div>
+				</div>
+                <!-- end under nav bar -->
+				<div class="lotusMain" id="lotusMain">
+					<div id="ibmPortalCustomizeShelf" style="clear:both;"></div>
+					<div id="layoutContainers" class="ibmPortalLayoutContainers" role="main">
+						
+								<div class="ibmPortalMainContainer">
+									 
+<table class="layoutRow" cellpadding="0" cellspacing="0"><tr> 
+<td valign="top" > 
+<table class="layoutColumn" cellpadding="0" cellspacing="0"><tr><td style="width:100%;" valign="top">
+
+<a name="Z7_JA9EHB42LGDT30QNBT8G4S1161"></a>
+<span class="asa.portlet.id" style="display:none;">Z7_JA9EHB42LGDT30QNBT8G4S1161</span>
+<div class="ibmPortalControlContainer" controlId="oid:Z7_JA9EHB42LGDT30QNBT8G4S1161">
+	<div class="wpsPortletGDTSkin1" id="Z7_JA9EHB42LGDT30QNBT8G4S1161" role="region" aria-labelledby="title.Z7_JA9EHB42LGDT30QNBT8G4S1161">
+		<div class="lotusui"><h2>
+			<span class="lotusLeft ibmPortalPortletTitle ibmPortalControlDndHandle asa.portlet.title" id="title.Z7_JA9EHB42LGDT30QNBT8G4S1161">
+				CKTT
+			</span>
+                 
+		</h2></div>
+		<div class="lotusWidgetBody1"> 
+			
+   
+
+
+
+
+
+
+
+  
+ 
+
+  
+     
+ 
+
+      
+         
+<script> if(typeof dojo=='undefined') {
+  document.writeln("<scr"+"ipt src='/wps/portal_dojo/v1.4.3/dojo/dojo.js' ></scr"+"ipt>");
+} </script>
+<script>dojo.require('ibm.portal.xml.xpath'); dojo.require('ibm.portal.xml.xslt');</script>
+<script>dojo.require('ibm.portal.portlet.portlet');</script>
+<script>if(typeof(ibmPortalConfig) == "undefined") {ibmPortalConfig = {contentHandlerURI: "/wps/contenthandler/!ut/p/digest!oTZjzq0dPGjvcMJZlJPShQ/nm/oid:wps.portal.root"};} else if(!ibmPortalConfig["contentHandlerURI"]) {ibmPortalConfig["contentHandlerURI"] = "/wps/contenthandler/!ut/p/digest!oTZjzq0dPGjvcMJZlJPShQ/nm/oid:wps.portal.root";} </script><div id='com.ibm.wps.web2.portlet.root.Z7_JA9EHB42LGDT30QNBT8G4S1161' style='display: none;'>/wps/contenthandler/!ut/p/digest!oTZjzq0dPGjvcMJZlJPShQ/pm/oid:--portletwindowid--@oid:Z6_JA9EHB42LGDT30QNBT8G4S1160</div>
+<div id='com.ibm.wps.web2.portlet.preferences.Z7_JA9EHB42LGDT30QNBT8G4S1161' style='display: none;' pageid='Z6_JA9EHB42LGDT30QNBT8G4S1160' configid='Z3_JA9EHB42LOJF10QEGFNR640UP7' editdefaultsid='Z5_JA9EHB42LGDT30QNBT8G4S1165'
+></div>
+<div id='com.ibm.wps.web2.portlet.user.Z7_JA9EHB42LGDT30QNBT8G4S1161' style='display: none;'>/wps/contenthandler/!ut/p/digest!oTZjzq0dPGjvcMJZlJPShQ/um/secure/currentuser/profile?expandRefs=true</div>
+ 
+<link href="/wps/PA_CKTT/_CKTT/css/cktt.css" rel="stylesheet">
+
+<script src="/wps/PA_CKTT/_CKTT/js/jquery-1.4.2.min.js"></script>
+<script src="/wps/PA_CKTT/_CKTT/js/jquery.tools.js"></script>
+
+  
+           
+	             
+	       
+	     
+	         
+		          
+	    
+	      
+	       
+		 
+	       
+
+
+	 
+	       
+
+ 
+<style>
+ul.css-tabs a {
+    font-size: 11px;
+    padding: 5px 17px; 
+}     
+</style>  
+<ul class="css-tabs" style="border-bottom:none;">
+	<li><a class="current" href="#"><b>NNT có QĐ cưỡng chế nợ thuế</b></a></li>	
+	<li><a href="/wps/portal/Home/nt/cd" title="" target=""><b>NNT có QĐ chấm dứt QĐ cưỡng chế nợ thuế</b></a></li>
+	<li><a href="/wps/portal/Home/nt/xc" title="" target=""><b>NNT có thông báo về xuất cảnh</b></a></li>
+	<li><a href="/wps/portal/Home/nt/se" title="" target=""><b>NNT có thông báo sẽ tạm hoãn xuất cảnh</b></a></li>
+</ul><br> 
+<form id="frm_dlt" name="frm_dlt" action="/wps/PA_CKTT/WEB-INF/servlet/view" method="post">
+	<input type="hidden" id="cmd" name="cmd" value="search"/>
+	<input type="hidden" id="loaiQd" name="loaiQd" value="1"/>
+	<table class="formTbl"> 
+		<tr height="40">
+			<td>Cơ quan thuế</td>
+			<td>
+			    
+   
+
+
+
+
+
+
+
+  
+ 
+
+  
+     
+ 
+
+      
+         
+<script> if(typeof dojo=='undefined') {
+  document.writeln("<scr"+"ipt src='/wps/portal_dojo/v1.4.3/dojo/dojo.js' ></scr"+"ipt>");
+} </script>
+<script>dojo.require('ibm.portal.xml.xpath'); dojo.require('ibm.portal.xml.xslt');</script>
+<script>dojo.require('ibm.portal.portlet.portlet');</script>
+<script>if(typeof(ibmPortalConfig) == "undefined") {ibmPortalConfig = {contentHandlerURI: "/wps/contenthandler/!ut/p/digest!oTZjzq0dPGjvcMJZlJPShQ/nm/oid:wps.portal.root"};} else if(!ibmPortalConfig["contentHandlerURI"]) {ibmPortalConfig["contentHandlerURI"] = "/wps/contenthandler/!ut/p/digest!oTZjzq0dPGjvcMJZlJPShQ/nm/oid:wps.portal.root";} </script><div id='com.ibm.wps.web2.portlet.root.Z7_JA9EHB42LGDT30QNBT8G4S1161' style='display: none;'>/wps/contenthandler/!ut/p/digest!oTZjzq0dPGjvcMJZlJPShQ/pm/oid:--portletwindowid--@oid:Z6_JA9EHB42LGDT30QNBT8G4S1160</div>
+<div id='com.ibm.wps.web2.portlet.preferences.Z7_JA9EHB42LGDT30QNBT8G4S1161' style='display: none;' pageid='Z6_JA9EHB42LGDT30QNBT8G4S1160' configid='Z3_JA9EHB42LOJF10QEGFNR640UP7' editdefaultsid='Z5_JA9EHB42LGDT30QNBT8G4S1165'
+></div>
+<div id='com.ibm.wps.web2.portlet.user.Z7_JA9EHB42LGDT30QNBT8G4S1161' style='display: none;'>/wps/contenthandler/!ut/p/digest!oTZjzq0dPGjvcMJZlJPShQ/um/secure/currentuser/profile?expandRefs=true</div>
+ 
+<link href="/wps/PA_CKTT/_CKTT/css/cktt.css" rel="stylesheet">
+
+<script src="/wps/PA_CKTT/_CKTT/js/jquery-1.4.2.min.js"></script>
+<script src="/wps/PA_CKTT/_CKTT/js/jquery.tools.js"></script>
+
+
+<select id="cqt" name="cqt" class="selectField">
+    <option value="" selected="selected">Tất cả</option>
+	<option value="0">Cục Thuế</option>
+	<option value="827">Chi cục Thuế Thương mại điện tử</option>
+    <option value="825">Chi cục Thuế Doanh nghiệp lớn</option>
+	<option value="101">Thuế Thành phố Hà Nội</option>
+	<option value="701">Thuế Thành phố Hồ Chí Minh - Hồ Chí Minh</option>
+    <option value="717">Thuế Thành phố Hồ Chí Minh - Bà Rịa - Vũng Tàu</option>
+    <option value="711">Thuế Thành phố Hồ Chí Minh - Bình Dương</option>
+	<option value="223">Thuế Tỉnh Bắc Ninh - Bắc Ninh</option>
+    <option value="221">Thuế Tỉnh Bắc Ninh - Bắc Giang</option>
+    <option value="203">Thuế Tỉnh Cao Bằng</option>
+    <option value="823">Thuế Tỉnh Cà Mau - Cà Mau</option>
+    <option value="821">Thuế Tỉnh Cà Mau - Bạc Liêu</option>
+    <option value="815">Thuế Thành phố Cần Thơ - Cần Thơ</option>
+    <option value="816">Thuế Thành phố Cần Thơ - Hậu Giang</option>
+    <option value="819">Thuế Thành phố Cần Thơ - Sóc Trăng</option>
+    <option value="501">Thuế Thành phố Đà Nẵng - Đà Nẵng</option>
+    <option value="503">Thuế Thành phố Đà Nẵng - Quảng Nam</option>
+    <option value="605">Thuế Tỉnh Đắk Lắk - Đắk Lắk</option>
+    <option value="509">Thuế Tỉnh Đắk Lắk - Phú Yên</option>
+    <option value="803">Thuế Tỉnh Đồng Tháp - Đồng Tháp</option>
+    <option value="807">Thuế Tỉnh Đồng Tháp - Tiền Giang</option>
+    <option value="707">Thuế Tỉnh Đồng Nai - Bình Phước</option>
+    <option value="713">Thuế Tỉnh Đồng Nai - Đồng Nai</option>
+    <option value="301">Thuế Tỉnh Điện Biên</option>
+    <option value="507">Thuế Tỉnh Gia Lai - Bình Định</option>
+    <option value="603">Thuế Tỉnh Gia Lai - Gia Lai</option>
+    <option value="405">Thuế Tỉnh Hà Tĩnh</option>
+    <option value="107">Thuế Thành phố Hải Phòng - Hải Dương</option>
+    <option value="103">Thuế Thành phố Hải Phòng - Hải Phòng</option>
+    <option value="109">Thuế Tỉnh Hưng Yên - Hưng Yên</option>
+    <option value="115">Thuế Tỉnh Hưng Yên - Thái Bình</option>
+    <option value="411">Thuế Thành phố Huế</option>
+    <option value="703">Thuế Tỉnh Lâm Đồng - Lâm Đồng</option>
+    <option value="606">Thuế Tỉnh Lâm Đồng - Đắk Nông</option>
+    <option value="209">Thuế Tỉnh Lạng Sơn</option>
+    <option value="302">Thuế Tỉnh Lai Châu</option>
+    <option value="205">Thuế Tỉnh Lào Cai - Lào Cai</option>
+    <option value="213">Thuế Tỉnh Lào Cai - Yên Bái</option>
+    <option value="113">Thuế Tỉnh Ninh Bình - Nam Định</option>
+    <option value="117">Thuế Tỉnh Ninh Bình - Ninh Bình</option>
+    <option value="111">Thuế Tỉnh Ninh Bình - Hà Nam</option>
+    <option value="403">Thuế Tỉnh Nghệ An</option>
+
+    <option value="219">Thuế Tỉnh Phú Thọ - Vĩnh Phúc</option>
+    <option value="217">Thuế Tỉnh Phú Thọ - Phú Thọ</option>
+    <option value="505">Thuế Tỉnh Quảng Ngãi - Quảng Ngãi</option>
+    <option value="601">Thuế Tỉnh Quảng Ngãi - Kon Tum</option>
+    <option value="225">Thuế Tỉnh Quảng Ninh</option>
+    <option value="407">Thuế Tỉnh Quảng Trị - Quảng Bình</option>
+    <option value="409">Thuế Tỉnh Quảng Trị - Quảng Trị</option>
+    <option value="511">Thuế Tỉnh Khánh Hòa - Khánh Hòa</option>
+    <option value="705">Thuế Tỉnh Khánh Hòa - Ninh Thuận</option>
+    <option value="303">Thuế Tỉnh Sơn La</option>
+    <option value="709">Thuế Tỉnh Tây Ninh - Tây Ninh</option>
+    <option value="801">Thuế Tỉnh Tây Ninh - Long An</option>
+    <option value="215">Thuế Tỉnh Thái Nguyên - Thái Nguyên</option>
+    <option value="207">Thuế Tỉnh Thái Nguyên - Bắc Cạn</option>
+    <option value="401">Thuế Tỉnh Thanh Hóa</option>
+	<option value="211">Thuế Tỉnh Tuyên Quang - Tuyên Quang</option>
+    <option value="201">Thuế Tỉnh Tuyên Quang - Hà Giang</option>
+    <option value="809">Thuế Tỉnh Vĩnh Long - Vĩnh Long</option>
+    <option value="811">Thuế Tỉnh Vĩnh Long - Bến Tre</option>
+    <option value="817">Thuế Tỉnh Vĩnh Long - Trà Vinh</option>
+</select>
+			</td>
+			<td></td>
+			<td>
+				MST
+			</td>
+			<td>
+				<input id="tin" name="tin" class="textField" type="text" value="0315122403"/>	
+			</td>
+		</tr>
+		<tr height="40">
+			<td>
+				Tên NNT
+			</td>
+			<td> 
+				<input id="tenTin" name="tenTin" class="textField" type="text" value=""/>	
+			</td>
+			<td width="15"></td>
+			<td> 
+				Số QĐ cưỡng chế
+			</td>
+			<td>
+				<input id="soQdcc" name="soQdcc" class="textField" type="text" value=""/>
+			</td>
+		</tr>
+		<tr height="40">
+			<td>
+				Ngày ban hành QĐ cưỡng chế
+			</td>
+			<td> 
+				<input id="ngayQdccStr" name="ngayQdccStr" class="textField" type="text" value=""/>	
+			</td>
+			<td width="15"></td>
+			<td> 
+				Biện pháp cưỡng chế
+			</td>
+			<td>
+				<select id="maBpcc" name="maBpcc" class="selectField">
+			    	<option value="" selected="selected">Tất cả</option>
+			    	<option value="01">Trích tiền từ tài khoản, phong tỏa tài khoản</option>
+			    	<option value="02">Khấu trừ một phần tiền lương hoặc thu nhập</option>
+			    	<option value="03">Ngừng sử dụng hóa đơn</option>
+			    	<option value="04">Kê biên tài sản, bán đấu giá tài sản kê biên</option>
+			    	<option value="05">Thu tiền, tài sản khác của người nộp thuế bị cưỡng chế do cơ quan, tổ chức, cá nhân khác đang giữ</option>
+			    	<option value="06">Thu hồi giấy chứng nhận đăng ký kinh doanh</option>
+				</select>
+			</td>
+		</tr>	
+		<tr height="40">
+			<td>
+				Hiệu lực từ
+			</td>
+			<td> 
+				<input id="hlTuStr" name="hlTuStr" class="textField" type="text" value=""/>	
+			</td>
+			<td></td>
+			<td> 
+				Hiệu lực đến
+			</td>
+			<td>
+				<input id="hlDenStr" name="hlDenStr" class="textField" type="text" value=""/>
+			</td>
+		</tr>	
+		<tr height="40">
+			<td>
+				Trạng thái QĐCC
+			</td>
+			<td> 
+				<select id="trangThaiQdcc" name="trangThaiQdcc" class="selectField">
+			    	<option value="" selected="selected">Tất cả</option>
+			    	<option value="01">Đã ban hành</option>
+			    	<option value="03">Đã hết hiệu lực</option>
+				</select>
+			</td>
+			<td></td>
+			<td>Mã xác nhận<span class="hctRed">*</span></td>
+			<td>
+				<input style="vertical-align: middle;" type="text" name="captcha" value="" size="10"/>
+				<img style="vertical-align: middle;" class="captchaImg" src="/wps/PA_CKTT/captcha.png?id=7dee55af-0599-473d-88cf-d6af936f8c23" />
+			</td>
+		</tr>	
+		<tr  height="40"> 
+			<td colspan="6" align="center" >
+				&nbsp; &nbsp; <input class="btnCk" type="button" value="Tìm kiếm" onClick="search();"/>
+			</td>
+		</tr>
+	</table> 
+	<br>
+<div class="ckCtn">
+
+
+	<div> 
+		Mã xác nhận không hợp lệ!
+	</div> 
+
+
+ 
+
+	
+	
+
+
+<input id="pageNumber" name="pageNumber" type="hidden" value="1"/>	
+</form>
+ 
+</div>
+<script type="text/javascript"> 
+	 $(".ibmPortalPortletTitle").text("NNT có QĐ cưỡng chế nợ thuế");
+	function search(){
+		document.getElementById('frm_dlt').action = '/wps/portal/Home/nt/cc/!ut/p/z1/jZBRb4IwEMc_yx589Q5hyvYGuqDGuBkxSl9MKV0hgcJKnfHbj07msmwymz70f_f7310PCOyASPqeCaqzUtK80REZ7ufew9PUdwaLYBLauFr6oRs4a8saImw_gXHgTZ3RAtF1AsSZ4z8vp-OVhTMbyC1-vHI8vM3fAZDu8lsgnS1Wdgt0ffG_JnMgIi_j8z49GduuAKL4K1dc9Q-qCadaV_VjD3t4PB77oixFzvusLHr4lyUtaw27nyREzSZG1zdhwdoMqrhMuNrrU8UhagVjUpuc5jLMZFOoebM33T6KBKKaU8VSIwvqV4ydU1pRKcKUZqvkK5Tm4WGt1VnkpUlBZBlRl9-UFPRk1IVktNIspRDRmCUmUFHBl4ci5qq1p_mEywuvzZhoW_fWYOCgDVWx2ewweym2rnbRLtxf17v7AAT8Ilw!/dz/d5/L2dBISEvZ0FBIS9nQSEh/p0/IZ7_JA9EHB42LGDT30QNBT8G4S1161=CZ6_JA9EHB42LGDT30QNBT8G4S1160=MErender_type!render_ccnt==/#Z7_JA9EHB42LGDT30QNBT8G4S1161';
+		document.getElementById('pageNumber').value = 1;
+		document.getElementById('cmd').value = "search";		
+		document.frm_dlt.submit();
+	}
+	function goToPage(pageNumber) {	
+		document.getElementById('frm_dlt').action = '/wps/portal/Home/nt/cc/!ut/p/z1/jZBRb4IwEMc_yx589Q5hyvYGuqDGuBkxSl9MKV0hgcJKnfHbj07msmwymz70f_f7310PCOyASPqeCaqzUtK80REZ7ufew9PUdwaLYBLauFr6oRs4a8saImw_gXHgTZ3RAtF1AsSZ4z8vp-OVhTMbyC1-vHI8vM3fAZDu8lsgnS1Wdgt0ffG_JnMgIi_j8z49GduuAKL4K1dc9Q-qCadaV_VjD3t4PB77oixFzvusLHr4lyUtaw27nyREzSZG1zdhwdoMqrhMuNrrU8UhagVjUpuc5jLMZFOoebM33T6KBKKaU8VSIwvqV4ydU1pRKcKUZqvkK5Tm4WGt1VnkpUlBZBlRl9-UFPRk1IVktNIspRDRmCUmUFHBl4ci5qq1p_mEywuvzZhoW_fWYOCgDVWx2ewweym2rnbRLtxf17v7AAT8Ilw!/dz/d5/L2dBISEvZ0FBIS9nQSEh/p0/IZ7_JA9EHB42LGDT30QNBT8G4S1161=CZ6_JA9EHB42LGDT30QNBT8G4S1160=MErender_type!render_ccnt==/#Z7_JA9EHB42LGDT30QNBT8G4S1161';
+		document.getElementById('pageNumber').value = pageNumber;	
+		document.frm_dlt.submit();
+	}
+
+	function loadCc(){
+		document.getElementById('frm_dlt').action = '/wps/portal/Home/nt/cc/!ut/p/z1/jZBRb4IwEMc_yx589Q5hyvYGuqDGuBkxSl9MKV0hgcJKnfHbj07msmwymz70f_f7310PCOyASPqeCaqzUtK80REZ7ufew9PUdwaLYBLauFr6oRs4a8saImw_gXHgTZ3RAtF1AsSZ4z8vp-OVhTMbyC1-vHI8vM3fAZDu8lsgnS1Wdgt0ffG_JnMgIi_j8z49GduuAKL4K1dc9Q-qCadaV_VjD3t4PB77oixFzvusLHr4lyUtaw27nyREzSZG1zdhwdoMqrhMuNrrU8UhagVjUpuc5jLMZFOoebM33T6KBKKaU8VSIwvqV4ydU1pRKcKUZqvkK5Tm4WGt1VnkpUlBZBlRl9-UFPRk1IVktNIspRDRmCUmUFHBl4ci5qq1p_mEywuvzZhoW_fWYOCgDVWx2ewweym2rnbRLtxf17v7AAT8Ilw!/dz/d5/L2dBISEvZ0FBIS9nQSEh/p0/IZ7_JA9EHB42LGDT30QNBT8G4S1161=CZ6_JA9EHB42LGDT30QNBT8G4S1160=MEcmd!loadCc=render_type!render_dlt==/#Z7_JA9EHB42LGDT30QNBT8G4S1161';
+		document.getElementById('pageNumber').value = 1;
+		document.frm_dlt.submit();
+	}
+</script>     
+ 
+              
+	    
+	    
+	   
+	    
+	              
+	                          
+	
+	   
+	
+		 		 	 	 	              
+	           
+                   
+		</div>
+		<div class="clearing"></div>
+	</div>
+	<a name="skipportletZ7_JA9EHB42LGDT30QNBT8G4S1161"></a>
+</div>
+
+</td></tr></table></td> 
+</tr></table>
+								</div>
+							
+					</div>
+					<div style="clear: both;"></div>
+				</div>
+			</div>
+			<div id="bgBottom">
+				<div id="bgBottom1"></div>
+				<div id="bgBottom2"></div>                
+			</div>								
+			<!--end main-->
+		</div>
+		<!--end frame--><!--begin footer-->	
+		<div id="footer">
+			<ul>
+				<li class="fistline">
+					<a href="/wps/portal/!ut/p/z1/jZBRb4IwEMc_yx589Q5hyvYGuqDGuBkxSl9MKV0hgcJKnfHbj07msmwymz70f_f7310PCOyASPqeCaqzUtK80REZ7ufew9PUdwaLYBLauFr6oRs4a8saImw_gXHgTZ3RAtF1AsSZ4z8vp-OVhTMbyC1-vHI8vM3fAZDu8lsgnS1Wdgt0ffG_JnMgIi_j8z49GduuAKL4K1dc9Q-qCadaV_VjD3t4PB77oixFzvusLHr4lyUtaw27nyREzSZG1zdhwdoMqrhMuNrrU8UhagVjUpuc5jLMZFOoebM33T6KBKKaU8VSIwvqV4ydU1pRKcKUZqvkK5Tm4WGt1VnkpUlBZBlRl9-UFPRk1IVktNIspRDRmCUmUFHBl4ci5qq1p_mEywuvzZhoW_fWYOCgDVWx2ewweym2rnbRLtxf17v7AAT8Ilw!/dz/d5/L2dJQSEvUUt3QS80TmxFL1o2X0NHQUg0N0wwMDBUOTUwSTRCNFI5Q0QwR0Mz/">Trang ch&#7911;</a>
+				</li>
+				<li>
+					<a href="/wps/portal/!ut/p/z1/jZBRb4IwEMc_yx589Q5hyvYGuqDGuBkxSl9MKV0hgcJKnfHbj07msmwymz70f_f7310PCOyASPqeCaqzUtK80REZ7ufew9PUdwaLYBLauFr6oRs4a8saImw_gXHgTZ3RAtF1AsSZ4z8vp-OVhTMbyC1-vHI8vM3fAZDu8lsgnS1Wdgt0ffG_JnMgIi_j8z49GduuAKL4K1dc9Q-qCadaV_VjD3t4PB77oixFzvusLHr4lyUtaw27nyREzSZG1zdhwdoMqrhMuNrrU8UhagVjUpuc5jLMZFOoebM33T6KBKKaU8VSIwvqV4ydU1pRKcKUZqvkK5Tm4WGt1VnkpUlBZBlRl9-UFPRk1IVktNIspRDRmCUmUFHBl4ci5qq1p_mEywuvzZhoW_fWYOCgDVWx2ewweym2rnbRLtxf17v7AAT8Ilw!/dz/d5/L2dJQSEvUUt3QS80TmxFL1o2X0NRS0NWS1YwMEdRNDIwSUVHSkJOUkUxNkwz/">S&#417; &#273;&#7891; trang</a>
+				</li>
+				<li><a href="/wps/portal/home/hotline">&#272;&#432;&#7901;ng dây nóng</a></li>
+				<li><a href="/wps/fonts/setupuni.exe">T&#7843;i font Unicode</a></li>
+				<li><a href="mailto:bbtweb@gdt.gov.vn">Liên h&#7879;</a></li>
+				<li>
+					<a href="/wps/portal/!ut/p/z1/jZBRb4IwEMc_yx589Q5hyvYGuqDGuBkxSl9MKV0hgcJKnfHbj07msmwymz70f_f7310PCOyASPqeCaqzUtK80REZ7ufew9PUdwaLYBLauFr6oRs4a8saImw_gXHgTZ3RAtF1AsSZ4z8vp-OVhTMbyC1-vHI8vM3fAZDu8lsgnS1Wdgt0ffG_JnMgIi_j8z49GduuAKL4K1dc9Q-qCadaV_VjD3t4PB77oixFzvusLHr4lyUtaw27nyREzSZG1zdhwdoMqrhMuNrrU8UhagVjUpuc5jLMZFOoebM33T6KBKKaU8VSIwvqV4ydU1pRKcKUZqvkK5Tm4WGt1VnkpUlBZBlRl9-UFPRk1IVktNIspRDRmCUmUFHBl4ci5qq1p_mEywuvzZhoW_fWYOCgDVWx2ewweym2rnbRLtxf17v7AAT8Ilw!/dz/d5/L2dJQSEvUUt3QS80TmxFL1o2XzA0OUlMOFZTT0I2S0UwSVVBRTI5UEgzR0oz/">G&#243;p &#253; ph&#7843;n h&#7891;i</a>
+				</li>
+				<li><a href="/wps/portal/home/newsletter">&#272;&#259;ng k&#253; nh&#7853;n b&#7843;n tin</a></li>				
+				<li>
+					<a href="/wps/portal/!ut/p/z1/jZBRb4IwEMc_yx589Q5hyvYGuqDGuBkxSl9MKV0hgcJKnfHbj07msmwymz70f_f7310PCOyASPqeCaqzUtK80REZ7ufew9PUdwaLYBLauFr6oRs4a8saImw_gXHgTZ3RAtF1AsSZ4z8vp-OVhTMbyC1-vHI8vM3fAZDu8lsgnS1Wdgt0ffG_JnMgIi_j8z49GduuAKL4K1dc9Q-qCadaV_VjD3t4PB77oixFzvusLHr4lyUtaw27nyREzSZG1zdhwdoMqrhMuNrrU8UhagVjUpuc5jLMZFOoebM33T6KBKKaU8VSIwvqV4ydU1pRKcKUZqvkK5Tm4WGt1VnkpUlBZBlRl9-UFPRk1IVktNIspRDRmCUmUFHBl4ci5qq1p_mEywuvzZhoW_fWYOCgDVWx2ewweym2rnbRLtxf17v7AAT8Ilw!/dz/d5/L2dJQSEvUUt3QS80TmxFL1o2XzA0OUlMOFZTTzNBNDIwSVU2RjJVOEIyMjYx/"><img src="/wps/themes/html/GDT/css/images/nc-rss.png"/></a>
+				</li>
+			</ul>
+			<h1> Thu&#7871; Vi&#7879;t Nam - Trang thông tin &#273;i&#7879;n t&#7917; c&#7911;a C&#7909;c Thu&#7871; </h1>
+			<p>	C&#417; quan ch&#7911; qu&#7843;n: B&#7897; Tài chính - S&#7889; gi&#7845;y phép: 207/GP-BC ngày 14/05/2004 do C&#7909;c Báo chí - B&#7897; VHTT c&#7845;p<br>
+				&#272;&#7883;a ch&#7881;: S&#7889; 1A Nguy&#7877;n C&#244;ng Tr&#7913;, Ph&#432;&#7901;ng Hai B&#224; Tr&#432;ng, Th&#224;nh ph&#7889; H&#224; N&#7897;i | &#272;i&#7879;n tho&#7841;i: (024) 39712555 | Fax: (024) 39712286<br>
+				Ghi rõ ngu&#7891;n "https://www.gdt.gov.vn" khi phát hành thông tin t&#7915; website này &nbsp;<span style="color:#E6E6E6">4</span></p>
+			<a href="https://tinnhiemmang.vn/danh-ba-tin-nhiem/gdtgovvn-1691655000" title="Chung nhan Tin Nhiem Mang" target="_blank"><img src="https://tinnhiemmang.vn/handle_cert?id=gdt.gov.vn" width="150px" height="auto" alt="Chung nhan Tin Nhiem Mang"></a>
+		</div>
+		<div id="overlay_wap" class="simple_overlay">		    
+			<div id="wap_content">
+			</div>		   
+		</div>
+		<div id="overlay_link" class="simple_overlay">
+		    <div id="link_content" style="padding:40px 20px; text-align:center; font-size:13px;">
+				<b>B&#7841;n &#273;&#227; nh&#7845;n v&#224;o m&#7897;t li&#234;n k&#7871;t kh&#244;ng thu&#7897;c gdt.gov.vn. <br>gdt.gov.vn kh&#244;ng ch&#7883;u tr&#225;ch nhi&#7879;m v&#7873; n&#7897;i dung trong li&#234;n k&#7871;t n&#224;y.<br>Li&#234;n k&#7871;t s&#7869; &#273;&#432;&#7907;c chuy&#7875;n t&#7899;i:</b>
+				<a class="link" target="_blank"></a>
+				<div style="margin:0 auto; width:400px;padding-top:30px;">
+					<a href="#" target="_blank" class="fwBtn" onclick="$('#overlay_link').fadeOut();"></a>
+					<input type="button" class="fwCloseBtn" onClick="$('#overlay_link').fadeOut();"/>
+				</div>
+			</div>
+			<div id="link_blank" style="display: none;padding:40px 20px; text-align:center; font-size:13px;">
+				<b>Ch&#7913;c n&#259;ng n&#224;y &#273;ang &#273;&#432;&#7907;c x&#226;y d&#7921;ng, s&#7869; &#273;&#432;&#7907;c t&#237;ch h&#7907;p v&#224;o sau</b>
+				<div style="margin:0 auto; width:137px;padding-top:30px;">					
+					<input type="button" class="fwCloseBtn" onClick="$('#overlay_link').fadeOut();"/>
+				</div>
+			</div>
+		</div>		
+		<!-- end footer -->									
+	</div>
+
+</body>
+</html> 
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-45453474-1', 'gdt.gov.vn');
+  ga('send', 'pageview');
+</script>
