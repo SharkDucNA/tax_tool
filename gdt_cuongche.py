@@ -10,14 +10,13 @@ Cách hoạt động (mô phỏng thao tác thủ công trên trình duyệt):
      kết quả (kể cả nhiều trang), chụp ảnh màn hình.
   4. Ghi kết quả ra Excel theo đúng cột của sheet mẫu. Có checkpoint nên chạy lại sẽ bỏ qua MST đã xong.
 
-Luồng OCR captcha:
-  - OCR lần 1 không được xác nhận -> OCR lần 2 với captcha mới.
-  - OCR lần 2 cũng thất bại -> BỎ QUA MST đó (không checkpoint) và sang MST kế tiếp.
-  - Chỉ khi web báo "Mã xác nhận không hợp lệ!" mới tính là OCR thất bại.
-    Web báo "Không tìm thấy kết quả phù hợp" -> bỏ qua MST đó, tiếp tục MST kế tiếp (không tính OCR lỗi).
-  - Nếu MST kế tiếp (thất bại OCR liên tiếp) cũng thất bại OCR 2 lần -> hỏi người dùng:
-    nhập captcha thủ công hoặc kết thúc chương trình.
-  - Dùng --manual-captcha để luôn nhập tay.
+Luồng OCR captcha (hoàn toàn tự động, không nhập tay):
+  - Số worker và số lần retry OCR do người dùng thiết lập lúc chạy (--workers, --retries;
+    nếu không truyền sẽ được hỏi ngay khi khởi động). Tổng số lần OCR cho mỗi MST = retries + 1.
+  - Web báo "Mã xác nhận không hợp lệ!" -> lấy captcha mới và OCR lại, tối đa retries lần.
+    Hết lượt vẫn sai -> BỎ QUA MST đó (không checkpoint) và sang MST kế tiếp.
+  - Web báo "Không tìm thấy kết quả phù hợp" -> bỏ qua MST đó, sang MST kế tiếp (không tính lỗi OCR).
+  - Phản hồi không nhận ra (lỗi mạng, web đổi giao diện) -> tính như một lần thất bại và retry.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -211,83 +210,24 @@ class CaptchaOCR:
         return text, mean_confidence
 
 
-MAX_OCR_ATTEMPTS = 2  # số lần tự OCR tối đa cho mỗi MST
+DEFAULT_WORKERS = 1
+DEFAULT_RETRIES = 1  # số lần OCR lại sau lần đầu; tổng số lần OCR/MST = retries + 1
 
 
-class StopRequested(Exception):
-    """Người dùng chọn kết thúc chương trình khi OCR thất bại liên tiếp."""
-
-
-class OcrFailurePolicy:
-    """Quyết định khi một MST đã OCR thất bại đủ MAX_OCR_ATTEMPTS lần.
-
-    - Lần thất bại OCR đầu tiên (chưa có MST nào thất bại liền trước): bỏ qua MST, sang MST kế tiếp.
-    - Từ lần thất bại OCR liên tiếp thứ 2 trở đi: hỏi người dùng nhập tay hoặc kết thúc.
-    - Một lần OCR được web xác nhận đúng sẽ đặt lại bộ đếm.
-    """
-
-    def __init__(self, prompt_lock, stop_event):
-        self.prompt_lock = prompt_lock
-        self.stop_event = stop_event
-        self._lock = threading.Lock()
-        self._consecutive_failures = 0
-
-    def record_success(self):
-        with self._lock:
-            self._consecutive_failures = 0
-
-    def on_exhausted(self, mst):
-        """Trả về "skip" hoặc "manual"; raise StopRequested nếu người dùng chọn kết thúc."""
-        with self._lock:
-            self._consecutive_failures += 1
-            failures = self._consecutive_failures
-        if failures == 1:
-            print(f"   [{mst}] OCR thất bại {MAX_OCR_ATTEMPTS} lần -> bỏ qua MST này, sang MST kế tiếp.")
-            return "skip"
-        with self.prompt_lock:
-            if self.stop_event.is_set():
-                raise StopRequested()
-            print(f"   [{mst}] OCR thất bại {MAX_OCR_ATTEMPTS} lần (thất bại OCR liên tiếp: {failures}).")
-            while True:
-                try:
-                    ch = input("   [m] nhập captcha thủ công | [q] kết thúc chương trình : ").strip().lower()
-                except EOFError:
-                    ch = "q"
-                if ch == "m":
-                    return "manual"
-                if ch == "q":
-                    self.stop_event.set()
-                    raise StopRequested()
-
-
-def ocr_captcha(page, mst, shots: Path, ocr, attempt):
+def ocr_captcha(page, mst, shots: Path, ocr, attempt, max_attempts):
     """Chụp ảnh captcha hiện tại và OCR. Trả về chuỗi đoán được, hoặc None nếu thất bại."""
     captcha_path = shots / f"_captcha_{mst}.png"
     try:
         page.locator("img.captchaImg").screenshot(path=str(captcha_path))
         guess, confidence = ocr.recognize(captcha_path)
     except Exception as exc:
-        print(f"   OCR lần {attempt}/{MAX_OCR_ATTEMPTS} lỗi: {exc}")
+        print(f"   [{mst}] OCR lần {attempt}/{max_attempts} lỗi: {exc}")
         return None
     if not guess:
-        print(f"   OCR lần {attempt}/{MAX_OCR_ATTEMPTS} không đọc được ký tự nào.")
+        print(f"   [{mst}] OCR lần {attempt}/{max_attempts} không đọc được ký tự nào.")
         return None
-    print(f"[{mst}] OCR lần {attempt}/{MAX_OCR_ATTEMPTS} dự đoán: {guess} (độ tin cậy TB {confidence:.0%})")
+    print(f"[{mst}] OCR lần {attempt}/{max_attempts} dự đoán: {guess} (độ tin cậy TB {confidence:.0%})")
     return guess
-
-
-def manual_captcha(page, mst, shots: Path, prompt_lock=None):
-    page.bring_to_front()
-    captcha_path = shots / f"_captcha_{mst}.png"
-    try:
-        page.locator("img.captchaImg").screenshot(path=str(captcha_path))
-    except Exception:
-        pass
-    prompt = f"[{mst}] Nhập mã xác nhận (nhìn trên trình duyệt; Enter trống = bỏ qua MST này): "
-    if prompt_lock is None:
-        return input(prompt).strip()
-    with prompt_lock:
-        return input(prompt).strip()
 
 
 def refresh_captcha(page, page_no):
@@ -308,118 +248,80 @@ def submit(page, mst, captcha, page_no):
     page.wait_for_load_state("networkidle")
 
 
-def fetch_page(page, mst, page_no, shots: Path, reuse_captcha=None, ocr=None, manual=False, prompt_lock=None, policy=None):
-    """Trả về (rows, html, status). status: ok | none | skip
+def fetch_page(page, mst, page_no, shots: Path, ocr, max_attempts, reuse_captcha=None):
+    """Trả về (rows, html, status). status: ok | skip
 
-    Phân loại phản hồi: bảng kết quả | "Mã xác nhận không hợp lệ!" | "Không tìm thấy kết quả phù hợp" (bỏ qua MST).
-    Luồng captcha (chỉ khi web báo mã xác nhận không hợp lệ):
-      OCR lần 1 -> (sai) OCR lần 2 với captcha mới -> (sai) policy.on_exhausted():
-      - "skip": bỏ qua MST (status skip, không checkpoint), sang MST kế tiếp;
-      - "manual": nhập captcha thủ công (khi OCR thất bại liên tiếp ở MST kế tiếp);
-      - StopRequested: người dùng chọn kết thúc chương trình.
+    Phân loại phản hồi: bảng kết quả -> ok | "Không tìm thấy kết quả phù hợp" -> skip |
+    "Mã xác nhận không hợp lệ!" hoặc không nhận ra -> OCR lại với captcha mới, tối đa max_attempts
+    lần OCR; hết lượt thì skip (MST không được checkpoint, sẽ tra lại ở lần chạy sau).
     """
-    captcha = reuse_captcha
-    from_ocr = False
-    ocr_attempts = 0
-    manual_only = False  # True sau khi đã hết lượt OCR/đã chọn nhập tay: không áp dụng lại policy
+    captcha = reuse_captcha  # trang 2+ dùng lại captcha đã được web chấp nhận ở trang trước
+    attempt = 0
     while True:
         if captcha is None:
-            from_ocr = False
-            if ocr is not None and not manual and ocr_attempts < MAX_OCR_ATTEMPTS:
-                ocr_attempts += 1
-                captcha = ocr_captcha(page, mst, shots, ocr, ocr_attempts)
-                if captcha:
-                    from_ocr = True
-                elif ocr_attempts < MAX_OCR_ATTEMPTS:
-                    refresh_captcha(page, page_no)
-                    continue
+            attempt += 1
+            captcha = ocr_captcha(page, mst, shots, ocr, attempt, max_attempts)
             if captcha is None:
-                if ocr is not None and not manual and policy is not None and not manual_only:
-                    if policy.on_exhausted(mst) == "skip":
-                        return [], "", "skip"
-                    manual_only = True
-                captcha = manual_captcha(page, mst, shots, prompt_lock)
-                if not captcha:
+                if attempt >= max_attempts:
+                    print(f"   [{mst}] OCR thất bại {max_attempts} lần -> bỏ qua MST này, sang MST kế tiếp.")
                     return [], "", "skip"
+                refresh_captcha(page, page_no)
+                continue
         submit(page, mst, captcha, page_no)
         html = page.content()
         kind, rows = classify_response(html)
         if kind == "table":
-            if from_ocr and policy is not None:
-                policy.record_success()
             return rows, html, "ok"
         if kind == "no_result":
-            # CAPTCHA đã được web chấp nhận -> không phải lỗi OCR; bỏ qua MST, sang MST kế tiếp
-            if from_ocr and policy is not None:
-                policy.record_success()
             print(f"   [{mst}] Web báo không tìm thấy kết quả phù hợp -> bỏ qua MST này, sang MST kế tiếp.")
             return [], html, "skip"
         if kind == "captcha_invalid":
-            print("   Web báo: Mã xác nhận không hợp lệ!")
+            print(f"   [{mst}] Web báo: Mã xác nhận không hợp lệ!")
         else:
-            print(f"   Không nhận ra phản hồi của web. Web hiển thị: {visible_hint(html)!r}")
-        # CAPTCHA bị từ chối -> OCR lần kế tiếp (chưa hỏi người dùng)
-        if kind == "captcha_invalid" and from_ocr and ocr_attempts < MAX_OCR_ATTEMPTS:
-            print(f"   OCR lần {ocr_attempts} có vẻ sai, thử OCR lần {ocr_attempts + 1} với captcha mới...")
-            captcha = None
-            refresh_captcha(page, page_no)
-            continue
-        # OCR lần cuối vẫn không được xác nhận -> áp dụng chính sách (bỏ qua MST / nhập tay / kết thúc)
-        if kind == "captcha_invalid" and from_ocr and policy is not None:
-            if policy.on_exhausted(mst) == "skip":
-                return [], html, "skip"
-            ocr_attempts = MAX_OCR_ATTEMPTS
-            manual_only = True
-            captcha = None
-            refresh_captcha(page, page_no)
-            continue
-        if kind == "captcha_invalid":
-            # nhập tay sai captcha: hỏi lại ngay (Enter trống ở dấu nhắc = bỏ qua MST)
-            ocr_attempts = MAX_OCR_ATTEMPTS
-            manual_only = True
-            captcha = None
-            refresh_captcha(page, page_no)
-            continue
-        # phản hồi không nhận ra: để người dùng quyết định
-        prompt = "   [r] nhập lại captcha | [n] xác nhận MST này không có QĐ | [s] bỏ qua : "
-        if prompt_lock is None:
-            ch = input(prompt).strip().lower()
-        else:
-            with prompt_lock:
-                ch = input(prompt).strip().lower()
-        if ch == "n":
-            return [], html, "none"
-        if ch == "s":
+            print(f"   [{mst}] Không nhận ra phản hồi của web. Web hiển thị: {visible_hint(html)!r}")
+        if attempt >= max_attempts:
+            print(f"   [{mst}] Đã thử OCR {max_attempts} lần không thành công -> bỏ qua MST này, sang MST kế tiếp.")
             return [], html, "skip"
-        # nhập lại: các lần sau là thủ công (đã dùng hết lượt OCR)
-        ocr_attempts = MAX_OCR_ATTEMPTS
-        manual_only = True
+        print(f"   [{mst}] Thử OCR lần {attempt + 1}/{max_attempts} với captcha mới...")
         captcha = None
         refresh_captcha(page, page_no)
 
 
-def lookup(page, mst, shots: Path, ocr=None, manual=False, prompt_lock=None, policy=None):
+def lookup(page, mst, shots: Path, ocr, max_attempts):
     page.goto(URL, wait_until="domcontentloaded")
     page.wait_for_selector("#tin")
-    rows, html, status = fetch_page(page, mst, 1, shots, ocr=ocr, manual=manual, prompt_lock=prompt_lock, policy=policy)
+    rows, html, status = fetch_page(page, mst, 1, shots, ocr, max_attempts)
     if status == "skip":
         return None
-    shot = None
-    if status == "ok":
-        shot = str(shots / f"{mst}_p1.png")
-        page.screenshot(path=shot, full_page=True)
-        total = parse_total_pages(html)
-        for n in range(2, total + 1):
-            more, html_n, st = fetch_page(page, mst, n, shots, reuse_captcha=page.input_value("input[name=captcha]") or None, ocr=ocr, manual=manual, prompt_lock=prompt_lock, policy=policy)
-            if st != "ok":
-                print(f"   ! Không lấy được trang {n}")
-                break
-            rows += more
-            page.screenshot(path=str(shots / f"{mst}_p{n}.png"), full_page=True)
-    else:
-        shot = str(shots / f"{mst}_p1.png")
-        page.screenshot(path=shot, full_page=True)
-    return {"status": status, "rows": rows, "shot": shot, "at": datetime.now().strftime("%d/%m/%Y %H:%M")}
+    shot = str(shots / f"{mst}_p1.png")
+    page.screenshot(path=shot, full_page=True)
+    total = parse_total_pages(html)
+    for n in range(2, total + 1):
+        more, html_n, st = fetch_page(page, mst, n, shots, ocr, max_attempts,
+                                      reuse_captcha=page.input_value("input[name=captcha]") or None)
+        if st != "ok":
+            print(f"   ! Không lấy được trang {n}")
+            break
+        rows += more
+        page.screenshot(path=str(shots / f"{mst}_p{n}.png"), full_page=True)
+    return {"status": "ok", "rows": rows, "shot": shot, "at": datetime.now().strftime("%d/%m/%Y %H:%M")}
+
+
+def ask_int(prompt, default, minimum):
+    """Hỏi người dùng một số nguyên >= minimum; Enter để dùng giá trị mặc định."""
+    while True:
+        raw = input(f"{prompt} [mặc định {default}]: ").strip()
+        if not raw:
+            return default
+        try:
+            value = int(raw)
+        except ValueError:
+            print("   Vui lòng nhập một số nguyên.")
+            continue
+        if value < minimum:
+            print(f"   Giá trị phải >= {minimum}.")
+            continue
+        return value
 
 
 def main():
@@ -430,11 +332,23 @@ def main():
     ap.add_argument("--shots", default="screenshots")
     ap.add_argument("--progress", default="progress.json")
     ap.add_argument("--limit", type=int, default=0, help="Chỉ tra N MST đầu (để thử)")
-    ap.add_argument("--workers", type=int, default=1, help="Số MST tra cứu đồng thời (mặc định: 1)")
-    ap.add_argument("--manual-captcha", action="store_true", help="Luôn yêu cầu người dùng nhập captcha, không dùng OCR")
+    ap.add_argument("--workers", type=int, default=None,
+                    help="Số MST tra cứu đồng thời (>= 1). Bỏ trống: hỏi lúc chạy")
+    ap.add_argument("--retries", type=int, default=None,
+                    help="Số lần OCR lại khi captcha bị từ chối (>= 0; tổng số lần OCR/MST = retries + 1). Bỏ trống: hỏi lúc chạy")
     args = ap.parse_args()
-    if args.workers < 1:
+    if args.workers is not None and args.workers < 1:
         ap.error("--workers phải lớn hơn hoặc bằng 1")
+    if args.retries is not None and args.retries < 0:
+        ap.error("--retries phải lớn hơn hoặc bằng 0")
+
+    # Cấu hình lúc chạy: ưu tiên tham số dòng lệnh; thiếu thì hỏi người dùng (nếu có terminal), không thì dùng mặc định
+    interactive = sys.stdin.isatty()
+    if args.workers is None:
+        args.workers = ask_int("Số worker chạy đồng thời", DEFAULT_WORKERS, 1) if interactive else DEFAULT_WORKERS
+    if args.retries is None:
+        args.retries = ask_int("Số lần retry OCR khi captcha sai", DEFAULT_RETRIES, 0) if interactive else DEFAULT_RETRIES
+    max_attempts = args.retries + 1
 
     src, dst = Path(args.input), Path(args.output)
     shots = Path(args.shots); shots.mkdir(exist_ok=True)
@@ -446,26 +360,20 @@ def main():
     if args.limit:
         todo = todo[: args.limit]
     print(f"Tổng {len(msts)} MST, đã xong {len(msts) - len([m for m in msts if m not in progress])}, sẽ tra {len(todo)}.")
+    print(f"Cấu hình: {args.workers} worker, retry OCR {args.retries} lần (tối đa {max_attempts} lần OCR/MST).")
 
-    ocr = None
-    if not args.manual_captcha:
-        try:
-            ocr = CaptchaOCR()
-            print("Đã nạp model OCR captcha.")
-        except Exception as exc:
-            print(f"Không nạp được model OCR ({exc}); sẽ dùng nhập tay. Cài dependencies trong requirements.txt.")
+    try:
+        ocr = CaptchaOCR()
+        print("Đã nạp model OCR captcha.")
+    except Exception as exc:
+        sys.exit(f"Không nạp được model OCR ({exc}). Cài dependencies trong requirements.txt và kiểm tra thư mục model/.")
     progress_lock = threading.Lock()
-    prompt_lock = threading.Lock()
-    stop_event = threading.Event()
-    policy = OcrFailurePolicy(prompt_lock, stop_event) if ocr is not None else None
 
     def process_one(item):
         # Playwright Sync API/greenlet phải được tạo và dùng trong cùng một luồng.
         from playwright.sync_api import sync_playwright
 
         index, mst = item
-        if stop_event.is_set():  # người dùng đã chọn kết thúc: không mở thêm phiên mới
-            return mst, None
         try:
             with sync_playwright() as p:
                 browser = p.chromium.launch(headless=False)
@@ -473,12 +381,9 @@ def main():
                     ctx = browser.new_context(viewport={"width": 1366, "height": 900}, locale="vi-VN")
                     page = ctx.new_page()
                     print(f"\n({index}/{len(todo)}) MST {mst}")
-                    result = lookup(page, mst, shots, ocr=ocr, manual=args.manual_captcha, prompt_lock=prompt_lock, policy=policy)
-                    return mst, result
+                    return mst, lookup(page, mst, shots, ocr, max_attempts)
                 finally:
                     browser.close()
-        except StopRequested:
-            return mst, None
         except Exception as exc:  # lỗi mạng/timeout: chạy lại ở lần sau
             print(f"[{mst}] Lỗi: {exc}")
             return mst, None
@@ -490,8 +395,7 @@ def main():
             for future in as_completed(futures):
                 mst, res = future.result()
                 if res is None:
-                    if not stop_event.is_set():
-                        print(f"[{mst}] Bỏ qua hoặc lỗi; sẽ được thử lại ở lần chạy sau.")
+                    print(f"[{mst}] Bỏ qua hoặc lỗi; sẽ được thử lại ở lần chạy sau.")
                     continue
                 with progress_lock:
                     progress[mst] = res
@@ -502,8 +406,6 @@ def main():
         print("\nĐã dừng. Chạy lại lệnh cũ để tiếp tục từ MST chưa xong.")
     finally:
         write_excel(src, args.sheet, dst, msts, progress)
-    if stop_event.is_set():
-        print("\nĐã kết thúc theo yêu cầu do OCR thất bại liên tiếp. Chạy lại lệnh cũ để tiếp tục từ MST chưa xong.")
     print(f"\nĐã ghi: {dst}")
 
 
